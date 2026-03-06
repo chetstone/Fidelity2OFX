@@ -1,9 +1,9 @@
 import os
 
 # Optional local overrides for F2O.py
-IGNORE_BEFORE_YYYYMMDD = "20200101"
+IGNORE_BEFORE_YYYYMMDD = "20260301"
 DEBUG = 0
-AutoGen = 0
+AutoGen = 1
 
 # Use the current user's Downloads folder on macOS/Linux/Windows.
 _downloads = os.path.join(os.path.expanduser("~"), "Downloads")
