@@ -485,15 +485,25 @@ def mk_bank_fake(trn_type): #Produce bank transaction with no symbol
   return(ofx1b_local)
 
 def mk_bank(trn_type): #Produce bank no symbol
-  #BUT used for CIL despite symbol in history.
-  #trn_type DEP
+  # Custom mapping: Action (col 3) -> Name, Description (col 5) -> Memo
+  # Ensure columns exist to avoid index errors
+  action_txt = split_text[3] if len(split_text) > 3 else "Unknown"
+  desc_txt = split_text[5] if len(split_text) > 5 else "No Description"
+
+  # XML escape & length limit for Name
+  clean_name = action_txt.strip().replace("&", "&amp;")[:32]
+  clean_memo = desc_txt.strip().replace("&", "&amp;")
+
   ofx1b_local="<INVBANKTRAN>\n<STMTTRN>\n<TRNTYPE>"+trn_type+"\n"
   ofx1b_local+="<DTPOSTED>"+split_text[T_date]+"120000\n<TRNAMT>"+split_text[T_amt]+"\n"
-  ofx1b_local+=gen_FITID_str(text) #whole unsplit string passed #
-  ofx1b_local+="<NAME>"+get_name_nos()+"\n<MEMO>"+get_memo_auto()+"\n"
+  ofx1b_local+=gen_FITID_str(text)
+
+  # YOUR CUSTOM MAPPING HERE:
+  ofx1b_local+="<NAME>"+clean_name+"\n"
+  ofx1b_local+="<MEMO>"+clean_memo+"\n"
+
   ofx1b_local+="</STMTTRN>\n<SUBACCTFUND>CASH\n</INVBANKTRAN>\n"
   ofx1b_local+=ofx_comment("end mk_bank")
-  #pdb.set_trace() #qq breakpoint
   return(ofx1b_local)
 
 def mk_Bank_sp(trn_type,extras): #special bank nosymbol
