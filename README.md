@@ -4,6 +4,14 @@ This project converts Fidelity CSV downloads into OFX investment files.
 
 This version was adapted to run with Python 3 and on macOS (while still supporting Windows-style usage through config overrides).
 
+## Attribution
+
+Original author: Cal Learner
+
+Original documentation: https://microsoftmoneyoffline.wordpress.com/2024/02/03/cals-fidelity-specific-csv-to-ofx-converter/
+
+Note that Cal is continuing to develop his program. This is a snapshot as of February 2026. Continued syncing with upstream is not planned.
+
 ## First Use
 
 1. Install Python 3.
