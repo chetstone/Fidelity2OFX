@@ -36,7 +36,6 @@ Note that Cal is continuing to develop his program. This is a snapshot as of Feb
    - This pass updates `F2O_DB.csv` and exits before writing OFX files.
 7. Review `F2O_DB.csv` with a text editor:
    - Confirm inferred security types are correct.
-   - Add/fix any symbols that appear only in positions and were not learned from history.
 8. Run actual conversion (pass 2):
    - Set `AutoGen = 0` in `F2O_cfg.py`
    - Run: `python3 F2O.py`
