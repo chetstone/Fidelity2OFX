@@ -1,0 +1,22 @@
+These are some options to change where F2O looks for Accounts_History, Portfolio_Positions
+
+1. I strongly suggest against it, for a couple reasons:
+  a.taking the defaults is easier.
+  b. There is a method in beta to read the Fidelity CSV files into the default locations, and that is the ultimate easy. It could even be invoked by the task scheduler.
+  c. Rather than renaming the downloaded csv files, you could copy them to a new location with a new name. Disk space is cheap.
+  d. There is a cool program that opens your Fidelity account, and read the 
+
+but you can override the defaults of F2O, which are looking into the documents folder for 'Accounts_History*csv' and  Portfolio_Positions*csv'. Those match the default place and names for the downloaded files from Fidelity.
+
+If for some reason, you want your own place and/or filename pattern for positions CSV file there is provision. Into the F2O_cfg.py you add one of these lines, you would override the defaults:
+POSITIONS_FILE=r'%USERPROFILE%\Documents\MySpecialPlace\Fidelity_*.csv'
+
+2. Similarly, there is are OVERRIDE_HISTORY_FILES and OVERRIDE_WRITE_FOLDER  configuration items that can go into F2O_cfg.py too. The F2O_cfg.py file is optional and the contents are optional.
+
+3. DEBUG=4
+  or other DEBUG value could go there too. Default is DEBUG=0.
+
+4. Mistakes in that file could do bad things. You have been warned.
+
+2024/3/10 Cal Learner.
+

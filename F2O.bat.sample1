@@ -1,0 +1,13 @@
+@echo off
+rem new F2O.bat
+cd %USERPROFILE%\documents\F2O
+rem adjust the next line to best fit your installation. Then save the modified file as F2O.bat; the line could just be "f2o.py" for you.
+call python f2o.py
+if not errorlevel 1 goto happy
+echo Python detected an error during execution of f2o.py program. Note error message above.
+pause
+goto done
+:happy
+echo Seems to be good news. Holding the info on the screen for up to 15 seconds.
+timeout /T 15
+:done

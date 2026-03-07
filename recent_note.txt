@@ -1,0 +1,18 @@
+The beta12 was working well for most people. The beta13 F2O.py adds better handling of some things, particularly DEBT. Observe. 
+
+For those interested, it can be possible to edit the  F2O_cfg.py with a spreadsheet program for use with F2O.py but not with  F2O_DBgather.py. Most are done with  F2O_DBgather.py early in the process. The problem occurs mainly in the CUSIPS into numbers... leading zeros removed, and a CUSIP with an E in it treated as a big floating point number. I used to be worried about quotes (") characters being introduce, but those seem to not cause a problem in my trials.
+
+Sometimes a CUSIP will have a duplicate, such as when a security changes symbols. Barrack used to have symbol GOLD, but is now B. So two entries are fine.
+
+If you use DEBUG=1 or more, you may get a file log_qq1.csv appearing. Feel free to look at it or delete it.
+
+It shows transactions that ended up not being used. This file has the account name and number redacted to the last 2 characters, in case you want to share a line or two from that file.
+
+I use that to see what is not being handled yet.
+  *****
+beta13A adds making description not be "No Description", but instead makes name for Money to be able to remember for category.
+beta13B works even if unexpected event happened during making a name. In that case, appends not to log_qq1.csv
+
+Cal Learner 2026/2/7
+
+
