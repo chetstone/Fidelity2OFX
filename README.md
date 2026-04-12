@@ -19,7 +19,10 @@ Note that Cal is continuing to develop his program. This is a snapshot as of Feb
 3. Set up the environment and install dependencies:
    ```bash
    uv venv
+   # On macOS/Linux:
    source .venv/bin/activate
+   # On Windows:
+   # .venv\Scripts\activate
    uv pip install -r requirements.txt
    ```
 4. Edit `F2O_cfg.py` if needed (defaults target your `~/Downloads` folder).
@@ -38,13 +41,13 @@ Note that Cal is continuing to develop his program. This is a snapshot as of Feb
 7. Bootstrap the security database (pass 1, no OFX output):
    - Start with a fresh DB file: `cp F2O_DB.csv.seed F2O_DB.csv`
    - Set `AutoGen = 1` in `F2O_cfg.py`
-   - Run: `python3 F2O.py`
+   - Run: `python F2O.py`
    - This pass updates `F2O_DB.csv` and exits before writing OFX files.
 8. Review `F2O_DB.csv` with a text editor:
    - Confirm inferred security types are correct.
 9. Run actual conversion (pass 2):
    - Set `AutoGen = 0` in `F2O_cfg.py`
-   - Run: `python3 F2O.py`
+   - Run: `python F2O.py`
 10. Import generated `Fid*.ofx` files into your finance application.
 
 ### If Multiple CSV Files Exist in Downloads
@@ -58,7 +61,7 @@ This means files like `Accounts_History-2.csv` or older `Portfolio_Positions*.cs
 1. Download fresh Fidelity CSV files to `~/Downloads`.
 2. Set `IGNORE_BEFORE_YYYYMMDD` in `F2O_cfg.py` to the earliest date you want imported.
 3. Keep `AutoGen = 0` for normal operation.
-4. Run `python3 F2O.py`.
+4. Run `python F2O.py`.
 5. Import generated `Fid*.ofx` files into your finance application.
 6. Keep backups of `F2O_DB.csv`.
 7. If Fidelity introduces new symbols, update `F2O_DB.csv` when prompted.
