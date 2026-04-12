@@ -188,7 +188,7 @@ def findTickerInSecDB(the_ticker): #if found, returns index, if not found, retur
 
       xx="dummy"
       while xx not in ok_db_types:
-        xx=raw_input("Enter one of " +str(ok_db_types)+" :") #change raw_input to input if python 3
+        xx=input("Enter one of " +str(ok_db_types)+" :") #change raw_input to input if python 3
         if xx in "pdb":pdb.set_trace() # pdb special hidden code
         xx=xx.upper()
     #by this point, xx contains the type we are using
@@ -210,12 +210,12 @@ def findTickerInSecDB(the_ticker): #if found, returns index, if not found, retur
           proposed_db_entry[DB_DEBT_TYPE]="COUPON"
 
       elif xx =='OPT':
-        if re.search("( PUT )\(",split_text[T_action]):
+        if re.search(r"( PUT )\(",split_text[T_action]):
           proposed_db_entry[DB_OPT_Type]="PUT"
         else:
           proposed_db_entry[DB_OPT_Type]="CALL"
         #rr=" ([A-Z]{3} \d\d \d\d) [$](\d+) xxxx"
-        rr=" ([A-Z]{3}) (\d\d) (\d\d) [$]([.\d]+) \(([.0-9]+) SHS\)" #what??
+        rr=r" ([A-Z]{3}) (\d\d) (\d\d) [$]([.\d]+) \(([.0-9]+) SHS\)" #what??
         #"  \(([.0-9]+) SHS\)" typically matching " (100 SHS) "
         #rr matches  'EXPIRED CALL (O) REALTY INCOME CORP JAN 16 26 $62.5 as of Jan-16-2026 CALL (O) REALTY INCOME CORP JAN 16 26 $62.5 (100 SHS) (Margin)' for example
 
@@ -255,7 +255,7 @@ def findTickerInSecDB(the_ticker): #if found, returns index, if not found, retur
 
 
       while xx2 not in ok_choice:
-        xx2=raw_input("Enter one of " +str(ok_choice)+" characters :") #change raw_input to input if python 3
+        xx2=input("Enter one of " +str(ok_choice)+" characters :") #change raw_input to input if python 3
         xx2=xx2.upper()
 
       if "U" in xx2:  #will add menu choices.
@@ -340,7 +340,7 @@ def missing_csvs_fatal_error():
   print("\n\n\n********FATAL F2O ERROR********\nF2O needs at least one Accounts_History and Portfolio_Positions file from Fidelity")
   print("Go to the Fidelity web page, and download the CSV file from the Positions and Activity web pages.\nTake the defaults, and that will put the files in the Downloads folder, where F2O defaults to looking.")
   print("Then come back and try F2O again.\nNo need to delete or rename these files between downloads. Relax. Take defaults.\nPress the Enter key to exit.")
-  raw_input("Press Enter to continue...") #wait for enter key
+  input("Press Enter to continue...") #wait for enter key
 
   sys.exit("Missing the expected Fidelity CSV files.") #bye bye
 
@@ -586,7 +586,7 @@ def do_trans(verb): #do transaction
 
 def deduce_type(split_text_list):
 
-  if re.search("( PUT | CALL )\(",split_text_list[T_action]): #literal '(' at end
+  if re.search(r"( PUT | CALL )\(",split_text_list[T_action]): #literal '(' at end
     debug_print("Option candidate found "+str(ln_ctr))
     debug_print("split_line= "+str(split_text_list))
     prob_type="OPT"
@@ -607,12 +607,12 @@ def deduce_type(split_text_list):
     prob_type="STOCK"
 
 
-  elif re.search("( REIT | LP | L P | ETF | TRUST \()",split_text_list[T_action]):
+  elif re.search(r"( REIT | LP | L P | ETF | TRUST \()",split_text_list[T_action]):
     debug_print("OTHER candidate found "+str(ln_ctr))
     debug_print("split_line= "+str(split_text_list))
     prob_type="OTHER"
 
-  elif re.search("( COM | &CO | CORPORATION | CORP | INC? \(|)",split_text_list[T_action]): #lower priority probably stock
+  elif re.search(r"( COM | &CO | CORPORATION | CORP | INC? \(|)",split_text_list[T_action]): #lower priority probably stock
     debug_print("STOCK secondary candidate found "+str(ln_ctr))
     debug_print("split_line= "+str(split_text_list))
     prob_type="STOCK"
@@ -736,7 +736,7 @@ while text != "":     #text has history line.
   textqq=text # debug line only.
   #following line derived from https://stackoverflow.com/questions/38336518/remove-all-commas-between-quotes
   text=re.sub(r'(?!(([^"]*"){2})*[^"]*$),', '_', text) #replace any commas in quotes with underscore
-  split_text=re.split('[ "]*,[ "]*',text) # now split_text[] is list of the line column contents and has removed leading and trailing spaces and quotes
+  split_text=re.split('[ "]*,[ "]*',text.strip()) # now split_text[] is list of the line column contents and has removed leading and trailing spaces and quotes
   #debug_print("processing line "+str(ln_ctr)+"\n"+str(split_text))
   if "Run Date" in split_text[0]: # then this is the History header line.
     if DEBUG>3: debug_print(str(split_text))
@@ -811,7 +811,7 @@ while text != "":     #text has history line.
         #debug_print("getting ready to generate stuff ")
         #pdb.set_trace() #check ln_ctr debugger variable
 
-        if re.match("\W?(LOAN RETURNED|YOU LOANED|JOURNALED |...CREASE COLLATERAL|YOU LOANED)",this_action):
+        if re.match(r"\W?(LOAN RETURNED|YOU LOANED|JOURNALED |...CREASE COLLATERAL|YOU LOANED)",this_action):
           #expect to ignore these ; \W? is to make more tolerant
           debug_print("ignoring this_action "+str(this_action),2)
           continue
@@ -824,9 +824,9 @@ while text != "":     #text has history line.
             mk_Bank("PAYMENT") #qqqxxx
 
 
-          elif re.search("(Check\s+Paid) #\s*(?P<cknum>\d+)\s*[(]", this_action):
+          elif re.search(r"(Check\s+Paid) #\s*(?P<cknum>\d+)\s*[(]", this_action):
 
-            ms=re.search("(Check\s+Paid) #\s*(?P<cknum>\d+)\s*[(]", this_action)
+            ms=re.search(r"(Check\s+Paid) #\s*(?P<cknum>\d+)\s*[(]", this_action)
             msg= "<CHECKNUM>"+ms.group('cknum')+"\n<NAME>Check Paid #"+ms.group('cknum')+"\n<MEMO>Check Paid #"+ms.group('cknum')+"\n"
             ofx1b[this_account_index]+=mk_Bank_sp("CHECK",msg)
 
@@ -1136,7 +1136,7 @@ for ptext_line in pos_file: #continues until all lines read
 
 
   #MOST  Fidelity account numbers are 9 chars but some are 5
-  if not re.match("^\w{5,9}$",split_ptext[P_AccountNumber]): #    Fidelity account numbers are 5 to 9 alphanumeric characters
+  if not re.match(r"^\w{5,9}$",split_ptext[P_AccountNumber]): #    Fidelity account numbers are 5 to 9 alphanumeric characters
     #debug_print("ignoring this ptext line "+str(split_ptext)) #qq
     continue #not a date, so do not process line.
 
@@ -1149,7 +1149,7 @@ for ptext_line in pos_file: #continues until all lines read
 
     try:
       symbol= split_ptext[P_Symbol] #AKA  ticker
-      symbol=re.search('\w+', symbol).group() #be rid of leading spaces or minus or trailing "**"
+      symbol=re.search(r'\w+', symbol).group() #be rid of leading spaces or minus or trailing "**"
                                              #returns what matched the RegEx
     except:
       print("ptext: ",ptext)
